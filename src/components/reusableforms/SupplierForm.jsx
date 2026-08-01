@@ -1,16 +1,13 @@
 import { Formik, Form } from "formik";
-import {
-  Code,
-  Home,
-  Mail,
-  Notebook,
-  PersonStanding,
-  Phone,
-} from "lucide-react";
+import { Code, Home, Mail, Notebook, PersonStanding } from "lucide-react";
+import { Country, City } from "country-state-city";
 
 import Modal from "../Modal";
 import FormikInput from "../forms/FormikInput";
+import FormikSelect from "../forms/FormikSelect";
 import FormikToggle from "../forms/FormikToggle";
+import FormikPhoneInput from "../forms/FormikPhoneInput";
+import { useState } from "react";
 
 export default function SupplierForm({
   isOpen,
@@ -19,9 +16,28 @@ export default function SupplierForm({
   formikProps,
   isLoading,
 }) {
+  const countries = Country.getAllCountries();
+
+  const [cities, setCities] = useState([]);
+
+  const handleCountryChange = (countryCode, setFieldValue) => {
+    console.log("Selected country:", countryCode);
+
+    setFieldValue("country", countryCode);
+
+    
+
+    const cities = City.getCitiesOfCountry(countryCode);
+    console.log("Cities:", cities);
+    setCities(cities);
+
+    // reset city
+    setFieldValue("city", "");
+  };
+
   return (
     <Formik {...formikProps} enableReinitialize={true}>
-      {({ submitForm, isSubmitting }) => (
+      {({ submitForm, isSubmitting, setFieldValue }) => (
         <Modal
           isOpen={isOpen}
           onClose={onClose}
@@ -45,14 +61,33 @@ export default function SupplierForm({
               prefix={<Mail size={18} color="gray" />}
               className="field"
             />
-            <FormikInput
+
+            <FormikSelect
+              name="country"
+              options={countries.map((country) => ({
+                label: country.name,
+                value: country.isoCode,
+              }))}
+              onChange={(value) => {
+                handleCountryChange(value, setFieldValue);
+              }}
+            />
+            <FormikSelect
+              name="city"
+              options={cities.map((city) => ({
+                label: city.name,
+                value: city.name,
+              }))}
+            />
+
+            <FormikPhoneInput
               name="phone"
               label="Phone:"
-              placeholder=""
-              type="number"
-              prefix={<Phone size={18} color="gray" />}
               className="field"
+              countryFieldName="country"
+              cityFieldName="city"
             />
+
             <FormikInput
               name="tax_number"
               label="Tax number:"
@@ -61,21 +96,7 @@ export default function SupplierForm({
               prefix={<Code size={18} color="gray" />}
               className="field"
             />
-            <FormikInput
-              name="country"
-              label="Country:"
-              placeholder=""
-              prefix={<Home size={18} color="gray" />}
-              className="field"
-            />
 
-            <FormikInput
-              name="city"
-              label="city:"
-              placeholder=""
-              prefix={<Home size={18} color="gray" />}
-              className="field"
-            />
             <FormikInput
               name="contact_person"
               label="contact person:"

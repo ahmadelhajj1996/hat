@@ -4,9 +4,7 @@ import notify from "../../utils/toastr";
 import useConfirm from "../useConfirm";
 import useSearch from "../useSearch";
 
-
 export const useCareerOptions = (departmentId) => {
-
   // const department = departments?.find(
   //   (d) => String(d.id) === String(departmentId),
   // );
@@ -16,16 +14,14 @@ export const useCareerOptions = (departmentId) => {
     return `careers?department_id=${departmentId}`;
   }, [departmentId]);
 
-  const {
-    data = [],
-  } = useGet(["careers", departmentId], endpoint, {
+  const { data = [] } = useGet(["careers", departmentId], endpoint, {
     enabled: true,
     keepPreviousData: false,
 
     select: (response) => response?.data || [],
   });
 
-  console.log(data)
+  console.log(data);
 
   // if (!department) return [];
 
@@ -34,10 +30,9 @@ export const useCareerOptions = (departmentId) => {
   //   label: career.title?.[language] ?? career.title?.en ?? "",
   // }));
 
-  return   {
-    data
-  }
-
+  return {
+    data,
+  };
 };
 
 export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
@@ -87,6 +82,7 @@ export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
         status,
         hire_date,
         salary,
+        is_active,
       } = modalData;
 
       return {
@@ -100,6 +96,7 @@ export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
         status: status ?? "active",
         hire_date: hire_date ?? "",
         salary: salary ?? "",
+        is_active: is_active ?? true,
       };
     }
 
@@ -114,6 +111,7 @@ export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
       status: "active",
       hire_date: "",
       salary: "",
+      is_active:  true,
     };
   }, [modalMode, modalData]);
 
@@ -157,7 +155,6 @@ export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
     },
   );
 
- 
   const handleSubmit = async (values, { resetForm, setSubmitting }) => {
     try {
       const payload = {
@@ -177,7 +174,7 @@ export const useEmployees = ({ modalMode, modalData, closeModal, i18n }) => {
             });
 
       await request;
-            
+
       closeModal();
       resetForm();
     } catch (error) {

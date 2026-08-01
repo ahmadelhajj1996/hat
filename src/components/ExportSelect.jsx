@@ -11,7 +11,7 @@ export default function LabeledSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className=" field h-10 py-2.5  "
+        className=" field h-10 pt-1  "
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value} className=" text-gray-800">

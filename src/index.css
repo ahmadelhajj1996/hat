@@ -16,14 +16,23 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-html,
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+The html,
 body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
 ::-webkit-scrollbar {
-  width: 2px;
+  width: 0px;
 }
 
 /* Track */
@@ -41,6 +50,10 @@ body {
 * {
   scrollbar-width: thin;
   scrollbar-color: #d1d5db transparent;
+}
+
+.iti {
+  width: 100%;
 }
 
 @utility gradient-bg {
@@ -86,5 +99,5 @@ body {
 @utility field {
   @apply w-full px-2 md:px-4  py-2.5   text-sm   border  border-gray-900     focus:outline-none
          focus:ring-0
-         focus:border-blue-500
+         focus:border-blue-500;
 }

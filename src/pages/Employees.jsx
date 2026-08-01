@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
 import Control from "../components/Control";
@@ -17,8 +17,19 @@ import EmployeesForm from "../components/reusableforms/EmployeesForm";
 function Employees() {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+  const location =  useLocation()
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const { isOpen, modalMode, modalData, openModal, closeModal } = useModal();
+  
+  useEffect(() => {
+    if (location.state?.openAdd) {
+      openModal("add");
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state , location.pathname , navigate , openModal]);
+
+
+  
 
   const {
     total,

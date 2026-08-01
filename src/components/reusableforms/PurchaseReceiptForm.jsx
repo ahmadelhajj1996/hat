@@ -71,6 +71,7 @@ export default function PurchaseReceiptForm({
                       disabled={
                         Number(values.items[index].remaining_quantity) === 0
                       }
+                      type="number"
                     />
                   </div>
                 ))}

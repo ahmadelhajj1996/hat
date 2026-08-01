@@ -14,6 +14,7 @@ import useWarehouses from "../hooks/Data/useWarehouses";
 
 import WarehouseForm from "../components/reusableforms/WarehouseForm";
 import { useTableExport } from "../hooks/useTableExport";
+import {warehouseSchema} from '../utils/validator'
 
 function Warehouses() {
   const { i18n } = useTranslation();
@@ -38,7 +39,7 @@ function Warehouses() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: warehouseSchema
   });
 
   const exportcolumns = warehousecols?.filter((e) => e.export != false);

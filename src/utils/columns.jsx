@@ -812,7 +812,7 @@ export const careercols = [
 
       return (
         <span
-          className={`px-2 py-0.5 rounded text-xs font-medium ${
+          className={`px-2 py-0.5 rounded text-xs font-medium flex justify-center ${
             Boolean(value) == true ? "gbill" : "rbill"
           }`}
         >
@@ -888,7 +888,7 @@ export const employeecols = [
     render: ({ value }) => {
       return (
         <span
-          className={`px-2 py-0.5 rounded text-xs font-medium ${
+          className={`px-2 py-0.5 rounded text-xs font-medium flex justify-center ${
             value == "active" ? "gbill" : "rbill"
           }`}
         >
@@ -999,7 +999,7 @@ export const customercols = [
     render: ({ value }) => {
       return (
         <span
-          className={` py-0.5 flex justify-center rounded text-xs  font-medium ${
+          className={` py-0.5 flex justify-center rounded text-xs  font-medium  ${
             value ? "gbill" : "rbill"
           }`}
         >

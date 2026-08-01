@@ -26,7 +26,7 @@ const AuthenticatedLayout = () => {
           currentLink={currentLink}
           onChange={handleChange}
         />
-        <main className="flex-1 overflow-y-auto bg-gray-100 omd:ms-12">
+        <main className="flex-1  overflow-y-auto bg-gray-100 omd:ms-12">
           <Navbar onToggleSidebar={toggleSidebar} />
           <div className=" mt-[68px]    p-4   ">
             <Outlet />

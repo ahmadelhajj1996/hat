@@ -17,6 +17,7 @@ import useCategories from "../hooks/Data/useCategories";
 import CategoryForm from "../components/reusableforms/CateogriesForm";
 import notify from "../utils/toastr";
 
+import {departmentSchema} from '../utils/validator'
 
 
 
@@ -48,7 +49,7 @@ function Categories() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: departmentSchema,
   });
   const exportcolumns = categorycols?.filter((e) => e.export != false);
 

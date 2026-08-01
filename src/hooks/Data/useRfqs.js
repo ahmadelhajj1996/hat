@@ -67,21 +67,31 @@ export default function useRFQs({
     },
   });
 
+  
   const navigate = useNavigate();
+
   const handleSubmit = async (values, { resetForm, setSubmitting }) => {
     try {
+      const cleanedItems = values.items.filter(
+        (item) => item.product_id !== "" && item.product_id != null,
+      );
+      const payload = {
+        ...values,
+        items: cleanedItems,
+      };
+
       const response =
         modalMode === "add"
           ? await addItem.mutateAsync({
               url: "/rfqs",
-              data: values,
+              data: payload,
             })
           : await addItem.mutateAsync({
               url: `/rfqs/${modalData.id}`,
-              data: { ...values, _method: "PUT" },
+              data: { ...payload, _method: "PUT" },
             });
+
       navigate(`${response?.data[0]?.batch_number}`);
-      console.log();
 
       closeModal();
       resetForm();
@@ -137,7 +147,7 @@ export default function useRFQs({
           tax_amount: 0,
         })) ?? [],
     };
-  }, [data, modalData  , rfqs]);
+  }, [data, modalData, rfqs]);
 
   const addQuotation = usePost({
     invalidateQueries: ["quotations", "rfqs"],
@@ -191,7 +201,7 @@ export default function useRFQs({
     isFetched: isComparisonFetched,
     refetch: refetchComparison,
   } = useGet(["quotations", "compare", batch_number], compareEndpoint, {
-    enabled: true,
+    enabled: !!batch_number,
     select: (response) => response?.data || response || {},
   });
 

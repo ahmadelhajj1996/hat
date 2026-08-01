@@ -12,6 +12,7 @@ import useAdvances from "../hooks/Data/useAdvances";
 import { useNavigate, useParams } from "react-router-dom";
 import AdvancesForm from "../components/reusableforms/AdvancesForm";
 import useSettings from "../hooks/useSettings";
+import { advanceSchema } from "../utils/validator";
 
 function Advances() {
   
@@ -44,7 +45,7 @@ function Advances() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: advanceSchema
   });
 
   return (

@@ -23,6 +23,7 @@ export default function useSuppliers({
     select: (response) => response?.data || [],
   });
 
+
   const total = useMemo(() => {
     return data?.total;
   }, [data]);
@@ -36,6 +37,14 @@ export default function useSuppliers({
       storageKey: "category-active-filter",
     },
   );
+
+  const supplieroptions = useMemo(() => {
+    return (data?.suppliers ?? []).map((supplier) => ({
+      value: supplier.id,
+      label: supplier.name?.[i18n.language] ?? supplier.name?.en ?? "",
+    }));
+  }, [data?.suppliers, i18n.language]);
+
 
   const { search, setSearch, filteredData } = useSearch(filteredItems ?? [], [
     "name.en",
@@ -170,6 +179,7 @@ export default function useSuppliers({
     isFetched,
     refetch,
     filterKey,
+    supplieroptions,
     handleFilterChange,
     search,
     setSearch,

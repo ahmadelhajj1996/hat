@@ -1,6 +1,6 @@
- import { Users } from "lucide-react";
+import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
 import Table from "../components/Table";
@@ -8,33 +8,48 @@ import { RFQscols } from "../utils/columns";
 import { useModal } from "../hooks/useModal";
 import { useForm } from "../hooks/useForm";
 import useRFQs from "../hooks/Data/useRFQs";
-import usePurchaseOrders from "../hooks/Data/usePurchaseOrders";
 import Control from "../components/Control";
 import RFQForm from "../components/reusableforms/RFQForm";
 import useSettings from "../hooks/useSettings";
+import { useEffect } from "react";
+import useSuppliers from "../hooks/Data/useSuppliers";
+import useWarehouses from "../hooks/Data/useWarehouses";
+import useProducts from "../hooks/Data/useProducts";
+import {rfqSchema} from '../utils/validator'
 
 function RFQs() {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const { rowsPerPage, handleRowsChange } = useSettings();
   const { isOpen, modalMode, modalData, openModal, closeModal } = useModal();
+  const location = useLocation();
 
-  const {
-    rfqs,
-    total,
-    initialValues,
-    handleSubmit,
-    addItem,
-  } = useRFQs({ modalMode, modalData, closeModal, i18n });
+  const { rfqs, total, initialValues, handleSubmit, addItem } = useRFQs({
+    modalMode,
+    modalData,
+    closeModal,
+    i18n,
+  });
 
+  useEffect(() => {
+    if (location.state?.openAdd) {
+      openModal("add");
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, location.pathname, openModal, navigate]);
 
-  const { supplieroptions, warehouseoptions, productoptions } =
-    usePurchaseOrders({ modalMode, modalData, closeModal, i18n });
+  const { supplieroptions } = useSuppliers({ i18n });
+
+  const { warehouseoptions } = useWarehouses({ i18n });
+
+  const { productoptions } = useProducts({ i18n });
 
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
+    validationSchema : rfqSchema
   });
+
 
   return (
     <>

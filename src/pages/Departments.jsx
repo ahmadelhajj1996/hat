@@ -13,6 +13,7 @@ import { useForm } from "../hooks/useForm";
 import useDepartments from '../hooks/Data/useDepartments'
 
 import DepartmentsForm from "../components/reusableforms/DepartmentsForm";
+import { departmentSchema } from "../utils/validator";
 
 function Departments() {
   const { i18n } = useTranslation();
@@ -27,7 +28,6 @@ function Departments() {
     filteredData,
     initialValues,
     handleSubmit,
-    // addItem,
     confirmOpen,
     handleDelete,
     closeConfirm,
@@ -37,7 +37,7 @@ function Departments() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: departmentSchema,
   });
 
   return (

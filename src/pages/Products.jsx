@@ -16,6 +16,7 @@ import useProducts from "../hooks/Data/useProducts";
 import ProductForm from "../components/reusableforms/ProductsForm";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTableExport } from "../hooks/useTableExport";
+import {productsSchema} from '../utils/validator'
 
 function Products() {
   const navigate = useNavigate();
@@ -46,7 +47,7 @@ function Products() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: productsSchema,
   });
 
   const exportcolumns = productscols?.filter((e) => e.export != false);

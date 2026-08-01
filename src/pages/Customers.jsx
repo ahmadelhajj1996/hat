@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
 import Control from "../components/Control";
@@ -13,13 +13,21 @@ import useCustomers from "../hooks/Data/useCustomers";
 function Customers() {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation()
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const { modalMode, modalData, openModal, closeModal } = useModal();
 
   const { total, search, setSearch, filteredData, handleDelete } = useCustomers(
     { modalMode, modalData, closeModal, i18n },
   );
+  useEffect(() => {
+    if (location.state?.openAdd) {
+      openModal("add");
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, location.pathname, navigate, openModal]);
 
+  
   return (
     <>
       <Breadcrumbs title={"Customers"} />

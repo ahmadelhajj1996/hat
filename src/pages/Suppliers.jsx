@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
@@ -15,38 +15,45 @@ import { useForm } from "../hooks/useForm";
 import useSuppliers from "../hooks/Data/useSuppliers";
 import SupplierForm from "../components/reusableforms/SupplierForm";
 import { useParams } from "react-router-dom";
-
-function Products() {
-
-  const { id } = useParams()
+import {supplierSchema} from '../utils/validator'
+function Suppliers() {
+  const { id } = useParams();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation()
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const { isOpen, modalMode, modalData, openModal, closeModal } = useModal();
 
-  
+  useEffect(() => {
+    if (location.state?.openAdd) {
+      openModal("add");
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, location.pathname, navigate, openModal]);
+
+
+
   const {
     total,
-    filterKey,
-    handleFilterChange,
     search,
     setSearch,
     filteredData,
     initialValues,
     handleSubmit,
     addItem,
-    options,
     confirmOpen,
     handleDelete,
     closeConfirm,
     confirm,
-    statusOptions
-  } = useSuppliers({ modalMode, modalData, closeModal, i18n , id  });
+    statusOptions,
+  } = useSuppliers({ modalMode, modalData, closeModal, i18n, id });
+
+   
 
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: supplierSchema
   });
 
   return (
@@ -65,8 +72,7 @@ function Products() {
             ]}
           />
         </div>
-        
-            
+
         <Control
           // selectedLabel=" Filter Active : "
           // selected={filterKey}
@@ -119,4 +125,4 @@ function Products() {
   );
 }
 
-export default Products
+export default Suppliers

@@ -12,6 +12,7 @@ import useCareers from "../hooks/Data/useCareers";
 import CareersForm from "../components/reusableforms/CareersForm";
 import { useNavigate, useParams } from "react-router-dom";
 import useSettings from "../hooks/useSettings";
+import { careerSchema } from "../utils/validator";
 
 function Careers() {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ function Careers() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: careerSchema,
   });
 
   return (

@@ -12,6 +12,7 @@ import Control from "../components/Control";
 import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
 import PurchaseReceiptForm from "../components/reusableforms/PurchaseReceiptForm";
+import {rfqreceiptSchema} from '../utils/validator'
 
 function Receipts() {
   const { i18n } = useTranslation();
@@ -37,7 +38,7 @@ function Receipts() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    // validationSchema: categorySchema,
+    validationSchema: rfqreceiptSchema,
   });
 
 

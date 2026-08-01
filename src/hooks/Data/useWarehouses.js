@@ -3,7 +3,6 @@ import { usePost, useDeleteMutation, useGet } from "../useApi";
 import notify from "../../utils/toastr";
 import useConfirm from "../useConfirm";
 import useSearch from "../useSearch";
-import useFilter from "../useFilter";
 
 export default function useWarehouses({
   modalMode,
@@ -32,10 +31,17 @@ export default function useWarehouses({
     ["name.en", "name.ar", "phone", "email", "address", "code"],
   );
 
+  const warehouseoptions = useMemo(() => {
+    return (data?.warehouses ?? []).map((warehouse) => ({
+      value: warehouse.id,
+      label: warehouse.name?.[i18n.language] ?? warehouse.name?.en ?? "",
+    }));
+  }, [data?.warehouses, i18n.language]);
+
   const initialValues = useMemo(() => {
     const lang = i18n.language;
     if (modalMode === "edit" && modalData) {
-      const { id, name, email,phone , address , is_active } = modalData;
+      const { id, name, email, phone, address, is_active } = modalData;
 
       return {
         lang,
@@ -137,6 +143,7 @@ export default function useWarehouses({
     search,
     setSearch,
     filteredData,
+    warehouseoptions,
     initialValues,
     handleSubmit,
     addItem,

@@ -59,7 +59,7 @@ export default function usePurchaseReceipts({
         ordered_quantity: item.ordered_quantity,
         already_delivered: item.already_delivered,
         remaining_quantity: item.remaining_quantity,
-        quantity_received: 0,
+        quantity_received: "",
       })),
     };
   }, [purchase_order_id, items]);

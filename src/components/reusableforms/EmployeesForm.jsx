@@ -75,7 +75,7 @@ function EmployeesFormFields({
       onConfirm={submitForm}
       isConfirmLoading={isSubmitting || isLoading}
     >
-      <Form className="grid gap-y-12">
+      <Form className="grid gap-y-3">
         <div className="grid md:grid-cols-2 gap-2">
           <FormikSelect
             name="department_id"

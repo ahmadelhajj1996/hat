@@ -10,7 +10,7 @@ function Breadcrumbs({ title, show = true }) {
         <div className=" flex gap-x-2 description ">
           <span className=" scale-y-[150%] text-gray-500 ">|</span>
           <span
-            className=" cursor-pointer description "
+            className=" cursor-pointer description tracking-widest  "
             onClick={() => {
               navigate("/");
             }}
@@ -18,7 +18,7 @@ function Breadcrumbs({ title, show = true }) {
             Dashboard
           </span>
           <div className=" scale-x-200">-</div>
-          <span> {title}</span>
+          <span className=" tracking-widest"> {title}</span>
         </div>
       )}
     </div>

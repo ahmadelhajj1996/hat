@@ -98,8 +98,14 @@ export default function Select({
   };
 
   return (
-    <div className="w-full flex flex-col gap-y-1" ref={containerRef}>
-      <label htmlFor={name} className="label flex items-center gap-1 text-sm">
+    <div className="w-full flex flex-col gap-y-1.5" ref={containerRef}>
+      <label
+        htmlFor={name}
+        className={clsx(
+          "flex items-center gap-1 text-sm font-medium transition-colors",
+          "text-gray-900 group-focus-within:text-blue-600",
+        )}
+      >
         <span>{label}</span>
         {required && (
           <span className="text-red-500 text-xl leading-none">*</span>
@@ -122,7 +128,14 @@ export default function Select({
         <div className="relative">
           <div className="relative flex items-stretch">
             {prefix && (
-              <div className="flex items-center p-2.5 rounded-s-md border-e-[1px] border-gray-400 text-gray-700 shrink-0">
+              <div
+                className={clsx(
+                  "flex items-center p-2.5 rounded-s-md border-e transition-colors shrink-0",
+                  error
+                    ? "text-red-500 border-red-500"
+                    : "text-gray-400 border-gray-900 group-focus-within:text-blue-600 group-focus-within:border-blue-600",
+                )}
+              >
                 {prefix}
               </div>
             )}
@@ -131,12 +144,14 @@ export default function Select({
               onClick={updatePlacement}
               onFocus={updatePlacement}
               className={clsx(
-                "field px-3 h-10 py-2.5 w-full flex items-center justify-between border",
+                "field px-3 h-10 py-2.5 w-full flex items-center justify-between border transition-colors group",
                 prefix && "rounded-s-none border-s-0",
                 postfix ? "rounded-e-none border-e-0" : "rounded-e-md",
                 !prefix && "rounded-s-md",
+                error
+                  ? "border-red-500 focus-within:border-red-500"
+                  : "border-gray-900 focus-within:border-blue-600",
                 "disabled:opacity-50 disabled:cursor-not-allowed",
-                error && "border-red-500",
                 className,
               )}
             >
@@ -161,7 +176,12 @@ export default function Select({
 
             {postfix && (
               <div
-                className="flex items-center cursor-pointer bg-blue-500 p-2.5 rounded-e-md text-white shrink-0"
+                className={clsx(
+                  "flex items-center cursor-pointer p-2.5 rounded-e-md transition-colors shrink-0",
+                  error
+                    ? "text-red-500 border-red-500"
+                    : "bg-blue-500 text-white",
+                )}
                 onClick={handlePostfixClick}
               >
                 {postfix}
@@ -228,10 +248,12 @@ export default function Select({
               )}
             </Combobox.Options>
           </Transition>
+          {error && (
+            <p className="absolute -bottom-5 text-xs text-red-500">{error}</p>
+          )}
+          
         </div>
       </Combobox>
-
-      {error && <p className="error-message">{error}</p>}
     </div>
   );
 }
@@ -249,27 +271,24 @@ Select.propTypes = {
     }),
   ),
 
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  value: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number,
+    PropTypes.arrayOf(
+      PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    ),
+  ]),
 
   onChange: PropTypes.func,
-
   placeholder: PropTypes.string,
-
   error: PropTypes.string,
-
   disabled: PropTypes.bool,
-
   loading: PropTypes.bool,
-
   required: PropTypes.bool,
-
   className: PropTypes.string,
-
   name: PropTypes.string,
-
   prefix: PropTypes.node,
-
   postfix: PropTypes.node,
-
   onClickPostfix: PropTypes.func,
+  multiple: PropTypes.bool,
 };

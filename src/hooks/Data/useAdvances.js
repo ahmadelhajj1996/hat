@@ -59,21 +59,14 @@ export default function useAdvances({
     return data?.total_paid_this_month;
   }, [data]);
 
-  const { search, setSearch, filteredData } = useSearch(all?.advances ?? [], [
-    // "title.en",
-    // "title.ar",
-    // "description.en",
-    // "description.ar",
-  ]);
-
-  // "employee_id": 6,
-  // "amount": 50,
-  // "reason": "Emergency personal expense",
-  // "notes": "Requested by employee"
+  const { search, setSearch, filteredData } = useSearch(
+    all?.advances ?? [],
+    [],
+  );
 
   const initialValues = useMemo(() => {
     if (modalMode === "edit" && modalData) {
-      const { title, amount, reason, notes } = modalData;
+      const { amount, reason, notes } = modalData;
       const lang = i18n.language;
       return {
         employee_id: employee_id,
@@ -178,7 +171,7 @@ export default function useAdvances({
 
   return {
     all,
-    alltotal, 
+    alltotal,
     allFetched,
     data,
     isFetched,

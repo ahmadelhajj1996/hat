@@ -10,12 +10,12 @@ import { useModal } from "../hooks/useModal";
 import { useForm } from "../hooks/useForm";
 import useSaleRFQs from "../hooks/Data/useSaleRFQs";
 import SalesRFQForm from "../components/reusableforms/SalesRFQForm";
-import usePurchaseOrders from "../hooks/Data/usePurchaseOrders";
 import useSettings from "../hooks/useSettings";
 import QuotationView from "../components/dataModals/QuotationView";
 import { useMemo } from "react";
-import useRFQs from "../hooks/Data/useRfqs";
 import notify from "../utils/toastr";
+import useProducts from "../hooks/Data/useProducts";
+import {salerfqSchema} from '../utils/validator'
 
 function Customer() {
   const { id } = useParams();
@@ -56,16 +56,14 @@ function Customer() {
 
   console.log("", batch_number);
 
-  const { productoptions } = usePurchaseOrders({
-    modalMode,
-    modalData,
-    closeModal,
+  const { productoptions } = useProducts({
     i18n,
   });
 
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
+    validationSchema: salerfqSchema
   });
 
   console.log("", data);

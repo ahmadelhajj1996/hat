@@ -33,8 +33,8 @@ export default function useProducts({
   }, [data]);
 
   const category = useMemo(() => {
-    return data?.category?.[i18n.language]
-  }, [data , i18n]);
+    return data?.category?.[i18n.language];
+  }, [data, i18n]);
 
   const { filterKey, filteredItems, handleFilterChange } = useFilter(
     data?.products ?? [],
@@ -45,6 +45,13 @@ export default function useProducts({
       storageKey: "category-active-filter",
     },
   );
+
+  const productoptions = useMemo(() => {
+    return (data?.products ?? []).map((product) => ({
+      value: product.id,
+      label: product.name?.[i18n.language] ?? product.name?.en ?? "",
+    }));
+  }, [data?.products, i18n.language]);
 
   const { search, setSearch, filteredData } = useSearch(filteredItems ?? [], [
     "name.en",
@@ -116,7 +123,6 @@ export default function useProducts({
     }
   };
 
-  
   const deleteItem = useDeleteMutation({
     invalidateQueries: ["products"],
     onSuccess: async () => {
@@ -142,8 +148,6 @@ export default function useProducts({
     },
   );
 
-  
-
   const handleDelete = (row) => {
     if (row.products_count > 0) {
       notify("this category has products", "warning");
@@ -167,6 +171,7 @@ export default function useProducts({
     category,
     isFetched,
     refetch,
+    productoptions,
     filterKey,
     handleFilterChange,
     search,

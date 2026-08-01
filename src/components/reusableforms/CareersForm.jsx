@@ -43,7 +43,7 @@ export default function CareersForm({
               />
               <FormikInput
                 name={`max_salary`}
-                label="Min Salary"
+                label="Max Salary"
                 type="number"
                 required={false}
               />

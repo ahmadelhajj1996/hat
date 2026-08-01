@@ -5,7 +5,7 @@ import { supplierrfqscols } from "../utils/columns";
 import useRFQs from "../hooks/Data/useRFQs";
 import { useModal } from "../hooks/useModal";
 import { useForm } from "../hooks/useForm";
-import QutationForm from "../components/reusableforms/QutationForm";
+import SupplierQutationForm from "../components/reusableforms/SupplierQutationForm";
 
 import { useTranslation } from "react-i18next";
 
@@ -50,7 +50,7 @@ function Supplier() {
         )}
 
         {isFetched && modalData && (
-          <QutationForm
+          <SupplierQutationForm
             isOpen={isOpen}
             onClose={closeModal}
             modalMode={modalMode}

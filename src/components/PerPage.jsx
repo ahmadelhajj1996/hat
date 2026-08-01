@@ -13,7 +13,7 @@ export default function PerPage({
       <select
         value={value}
         onChange={(e) => onChange?.(Number(e.target.value))}
-        className="   field h-10 py-2.5 "
+        className="   field h-10 pt-1.5 "
       >
         {options.map((option) => (
           <option key={option} value={option} className=" text-gray-800">
