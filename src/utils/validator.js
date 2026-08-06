@@ -217,14 +217,6 @@ export const rfqreceiptSchema = yup.object({
     .min(1, "At least one item is required")
     .of(
       yup.object({
-        product_id: yup.number().required("Product is required"),
-
-        quantity: yup
-          .number()
-          .typeError("Quantity must be a number")
-          .required("Quantity is required")
-          .integer("Quantity must be an integer")
-          .min(1, "Quantity must be bigger than 1"),
 
         quantity_received: yup
           .number()
@@ -232,7 +224,6 @@ export const rfqreceiptSchema = yup.object({
           .required("received Quantity is required")
           .min(0, "received Quantity should be > 1"),
 
-        remarks: yup.string().nullable(),
       }),
     ),
 });

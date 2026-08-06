@@ -13,7 +13,7 @@ import { useForm } from "../hooks/useForm";
 import { useEmployees } from "../hooks/Data/useEmployees";
 
 import EmployeesForm from "../components/reusableforms/EmployeesForm";
-
+import {employeeSchema} from '../utils/validator'
 function Employees() {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
@@ -49,6 +49,7 @@ function Employees() {
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
+    validationSchema: employeeSchema
   });
 
   return (

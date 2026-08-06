@@ -33,6 +33,7 @@ function Receipts() {
     status 
   } = usePurchaseReceipts({ modalData, closeModal, i18n, id });
 
+  
 
 
   const { formikProps } = useForm({

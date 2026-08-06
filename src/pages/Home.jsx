@@ -72,25 +72,25 @@ function Home() {
             items={[
               {
                 icon: Send,
-                title: 8,
+                title: data?.total_purchase_rfqs,
                 description: "Total Purchase RFQs ",
                 type: "info",
               },
               {
                 icon: Send,
-                title: 8,
+                title: data?.total_sales_rfqs,
                 description: "Total Sale RFQs",
                 type: "success",
               },
               {
                 icon: ShoppingCart,
-                title: 8,
+                title: data?.total_purchase_orders,
                 description: "Total Purchase Orders ",
                 type: "warning",
               },
               {
                 icon: ShoppingCart,
-                title: 8,
+                title: data?.total_sales_orders,
                 description: "Total Sale Orders",
                 type: "danger",
               },
@@ -293,26 +293,26 @@ function Home() {
                 items={[
                   {
                     icon: Send,
-                    title: 8,
+                    title: data?.total_pending_quotations,
                     description: "waiting to create ",
                     type: "white",
                   },
                   {
                     icon: Send,
-                    title: 8,
+                    title: data?.total_expired_quotations,
                     description: "expired",
                     type: "white",
                   },
                   {
                     icon: ShoppingCart,
-                    title: 8,
+                    title: data?.total_approved_quotations,
                     description: "approved by customers ",
                     type: "white",
                   },
                   {
                     icon: ShoppingCart,
-                    title: 8,
-                    description: "rejected by customers",
+                    title: data?.total_converted_quotations,
+                    description: "converted by customers",
                     type: "white",
                   },
                 ]}
@@ -329,26 +329,20 @@ function Home() {
                 items={[
                   {
                     icon: Send,
-                    title: 8,
-                    description: "waiting to create ",
+                    title: data?.purchase_pending_quotations,
+                    description: "waiting to approve",
                     type: "white",
                   },
                   {
                     icon: Send,
-                    title: 8,
+                    title: data?.purchase_expired_quotations,
                     description: "expired",
                     type: "white",
                   },
                   {
                     icon: ShoppingCart,
-                    title: 8,
-                    description: "approved by customers ",
-                    type: "white",
-                  },
-                  {
-                    icon: ShoppingCart,
-                    title: 8,
-                    description: "rejected by customers",
+                    title: data?.purchase_converted_quotations,
+                    description: "converted",
                     type: "white",
                   },
                 ]}
@@ -358,7 +352,7 @@ function Home() {
 
           <div className="flex flex-col gap-y-4">
             <h1 className=" text-xl font-semibold text-sky-600 tracking-wide">
-              Purchase order Actions
+              Purchase order Summary
             </h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 ">
               <Statistics
@@ -366,26 +360,50 @@ function Home() {
                 items={[
                   {
                     icon: Send,
-                    title: 8,
-                    description: "waiting to create ",
+                    title: data?.approved,
+                    description: "Approved ",
                     type: "white",
                   },
                   {
                     icon: Send,
-                    title: 8,
+                    title: data?.partially_received,
                     description: "expired",
                     type: "white",
                   },
                   {
                     icon: ShoppingCart,
-                    title: 8,
+                    title: data?.received,
                     description: "approved by customers ",
+                    type: "white",
+                  },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-y-4">
+            <h1 className=" text-xl font-semibold text-sky-600 tracking-wide">
+              Sale order Summary
+            </h1>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 ">
+              <Statistics
+                iconcolor="text-sky-500"
+                items={[
+                  {
+                    icon: Send,
+                    title: data?.approved,
+                    description: "Approved ",
+                    type: "white",
+                  },
+                  {
+                    icon: Send,
+                    title: data?.partially_received,
+                    description: "expired",
                     type: "white",
                   },
                   {
                     icon: ShoppingCart,
-                    title: 8,
-                    description: "rejected by customers",
+                    title: data?.received,
+                    description: "approved by customers ",
                     type: "white",
                   },
                 ]}

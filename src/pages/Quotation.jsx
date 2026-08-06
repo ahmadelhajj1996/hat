@@ -12,8 +12,9 @@ function Quotation() {
   const { batch_number } = useParams();
   const lang = i18n.language;
 
-  const { quotation: data , quotationFetched  } = useSaleRFQs({ i18n, batch_number });
 
+  const { quotation: data , quotationFetched  } = useSaleRFQs({ i18n, batch_number });
+  
   const { mutate: downloadPdf, isPending } = useDownloadQuotationPdf();
 
   const items = useMemo(() => {

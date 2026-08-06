@@ -125,12 +125,12 @@ export default function Select({
         disabled={disabled || loading}
         name={name}
       >
-        <div className="relative">
+        <div className="relative rounded-none">
           <div className="relative flex items-stretch">
             {prefix && (
               <div
                 className={clsx(
-                  "flex items-center p-2.5 rounded-s-md border-e transition-colors shrink-0",
+                  "flex items-center p-2.5  border-e transition-colors shrink-0 ",
                   error
                     ? "text-red-500 border-red-500"
                     : "text-gray-400 border-gray-900 group-focus-within:text-blue-600 group-focus-within:border-blue-600",
@@ -144,10 +144,10 @@ export default function Select({
               onClick={updatePlacement}
               onFocus={updatePlacement}
               className={clsx(
-                "field px-3 h-10 py-2.5 w-full flex items-center justify-between border transition-colors group",
+                "field rounded-none px-3 h-10 py-2.5 w-full flex items-center justify-between border transition-colors group",
                 prefix && "rounded-s-none border-s-0",
-                postfix ? "rounded-e-none border-e-0" : "rounded-e-md",
-                !prefix && "rounded-s-md",
+                postfix ? "rounded-e-none border-e-0" : "rounded-e-none",
+                !prefix && "rounded-none",
                 error
                   ? "border-red-500 focus-within:border-red-500"
                   : "border-gray-900 focus-within:border-blue-600",

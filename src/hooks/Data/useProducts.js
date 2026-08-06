@@ -46,13 +46,6 @@ export default function useProducts({
     },
   );
 
-  const productoptions = useMemo(() => {
-    return (data?.products ?? []).map((product) => ({
-      value: product.id,
-      label: product.name?.[i18n.language] ?? product.name?.en ?? "",
-    }));
-  }, [data?.products, i18n.language]);
-
   const { search, setSearch, filteredData } = useSearch(filteredItems ?? [], [
     "name.en",
     "name.ar",
@@ -165,6 +158,15 @@ export default function useProducts({
     { label: "Published", value: "published" },
     { label: "Archived", value: "archived" },
   ];
+
+    
+
+  const productoptions = useMemo(() => {
+    return (data?.products ?? []).map((product) => ({
+      value: product.id,
+      label: product.name?.[i18n.language] ?? product.name?.en ?? "",
+    }));
+  }, [data?.products, i18n.language]);
 
   return {
     total,

@@ -5,34 +5,49 @@ import notify from "../../utils/toastr";
 import { useNavigate } from "react-router-dom";
 
 export default function useRFQs({
-  modalMode,
   modalData,
   closeModal,
   i18n,
   id,
+  supplier_id,
   batch_number,
+  row_id,
+  quotation_rfq_id,
 }) {
   const endpoint = useMemo(() => {
     if (id) return `rfqs/${id}`;
+    if (supplier_id)
+      return `rfqs?supplier_id=${encodeURIComponent(supplier_id)}`;
     if (batch_number)
       return `rfqs?batch_number=${encodeURIComponent(batch_number)}`;
     return "rfqs";
-  }, [id, batch_number]);
+  }, [id, supplier_id, batch_number]);
 
   const {
     data = {},
     isFetched,
     refetch,
-  } = useGet(["rfqs", id, batch_number], endpoint, {
+  } = useGet(["rfqs", id, supplier_id, batch_number], endpoint, {
     enabled: true,
     refetchOnMount: true,
+    
     select: (response) => response?.data ?? (id ? [] : { rfqs: [], total: 0 }),
   });
 
   const rfqs = useMemo(() => {
-    if (Array.isArray(data)) return data;
+    // if (Array.isArray(data)) return data;
     return data?.rfqs ?? [];
   }, [data]);
+
+  const supplierRows = useMemo(() => {
+    return (rfqs ?? []).map((batch) => {
+      const supplierEntry = batch.suppliers?.[0] ?? {};
+      return {
+        ...batch,
+        ...supplierEntry, // id, status, supplier, remarks, approved_at now at top level
+      };
+    });
+  }, [rfqs]);
 
   const total = useMemo(() => {
     if (Array.isArray(data)) return data.length;
@@ -67,7 +82,6 @@ export default function useRFQs({
     },
   });
 
-  
   const navigate = useNavigate();
 
   const handleSubmit = async (values, { resetForm, setSubmitting }) => {
@@ -80,16 +94,10 @@ export default function useRFQs({
         items: cleanedItems,
       };
 
-      const response =
-        modalMode === "add"
-          ? await addItem.mutateAsync({
-              url: "/rfqs",
-              data: payload,
-            })
-          : await addItem.mutateAsync({
-              url: `/rfqs/${modalData.id}`,
-              data: { ...payload, _method: "PUT" },
-            });
+      const response = await addItem.mutateAsync({
+        url: "/rfqs",
+        data: payload,
+      });
 
       navigate(`${response?.data[0]?.batch_number}`);
 
@@ -105,8 +113,9 @@ export default function useRFQs({
   const updateStatusMutation = usePatch({
     invalidateQueries: ["rfqs"],
     onSuccess: async () => {
-      notify("done", "success", i18n?.language);
       await refetch();
+      notify("done", "info", i18n?.language);
+      
     },
     onError: () => {
       notify("something went wrong!", "error", i18n.language);
@@ -119,6 +128,7 @@ export default function useRFQs({
         url: `/rfqs/${rowId}/status`,
         data: { status },
       });
+      await refetch()
     } catch (error) {
       console.error("Update status error:", error?.response?.data);
     }
@@ -152,6 +162,7 @@ export default function useRFQs({
   const addQuotation = usePost({
     invalidateQueries: ["quotations", "rfqs"],
     onSuccess: async (response) => {
+      refetch()
       notify(response?.data?.message ?? "done", "success", i18n.language);
     },
     onError: () => {
@@ -214,6 +225,7 @@ export default function useRFQs({
       notify("done", "success");
       try {
         localStorage.removeItem(`quotation-comparison:${batch_number}`);
+        refetch()
       } catch {
         console.log("error");
       }
@@ -224,9 +236,44 @@ export default function useRFQs({
     invalidateQueries: ["quotations", batch_number],
   });
 
+  const currentEndpoint = useMemo(() => {
+    return row_id ? `rfqs/${row_id}/get` : null;
+  }, [row_id]);
+
+  const { data: current = {}, isFetched: currentFetched } = useGet(
+    ["rfqs", row_id],
+    currentEndpoint,
+    {
+      enabled: !!currentEndpoint, // ✅ was `enabled: true` — same undefined-request bug
+      refetchOnMount: true,
+      select: (response) => response?.data,
+    },
+  );
+
+  const quotationendpoint = useMemo(() => {
+    if (!quotation_rfq_id) return null;
+    return `quotations/${encodeURIComponent(quotation_rfq_id)}/get`;
+  }, [quotation_rfq_id]);
+
+  const { data: quotation = {}, isFetched: quotationFetched } = useGet(
+    ["quotations", "byRfq", quotation_rfq_id],
+    quotationendpoint,
+    {
+      enabled: !!quotationendpoint,
+      keepPreviousData: false,
+      refetchOnMount: true,
+      select: (response) => response?.data || [],
+    },
+  );
+
+  const handlePrint = (row) => {
+    console.log(row.id)
+  }
+
   return {
     data,
     rfqs,
+    supplierRows,
     total,
     isFetched,
     refetch,
@@ -243,5 +290,10 @@ export default function useRFQs({
     selectBestQuotation,
     isSelectingBest,
     isOrderCreated,
+    current,
+    currentFetched,
+    quotation,
+    quotationFetched,
+    handlePrint
   };
 }

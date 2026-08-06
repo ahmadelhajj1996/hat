@@ -12,6 +12,9 @@ import AppRoutes from "./config/router";
 
 import "react-toastify/dist/ReactToastify.css";
 
+// import { NotificationProvider } from "./context/NotificationContext";
+
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -27,7 +30,9 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
-            <AppRoutes />
+            {/* <NotificationProvider> */}
+              <AppRoutes />
+            {/* </NotificationProvider> */}
           </PersistGate>
         </Provider>
       </QueryClientProvider>

@@ -15,7 +15,8 @@ import QuotationView from "../components/dataModals/QuotationView";
 import { useMemo } from "react";
 import notify from "../utils/toastr";
 import useProducts from "../hooks/Data/useProducts";
-import {salerfqSchema} from '../utils/validator'
+import { salerfqSchema } from "../utils/validator";
+import useProductInventory from "../hooks/Data/useProductInventory";
 
 function Customer() {
   const { id } = useParams();
@@ -27,7 +28,6 @@ function Customer() {
 
   const {
     isOpen: viewOpen,
-    modalMode: viewMode,
     modalData: viewData,
     openModal: openViewModal,
     closeModal: closeViewModal,
@@ -43,7 +43,6 @@ function Customer() {
     addItem,
     updateStatus,
     quotation,
-
     updateQuotationStatus,
   } = useSaleRFQs({
     modalMode,
@@ -54,19 +53,16 @@ function Customer() {
     batch_number,
   });
 
-  console.log("", batch_number);
-
-  const { productoptions } = useProducts({
-    i18n,
-  });
+  
+  const { productOptions } = useProductInventory({id , i18n })
+  
+   
 
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
     initialValues,
-    validationSchema: salerfqSchema
+    validationSchema: salerfqSchema,
   });
-
-  console.log("", data);
 
   return (
     <>
@@ -100,9 +96,13 @@ function Customer() {
             data={data?.rfqs ?? []}
             rowsPerPage={rowsPerPage}
             actions={{ showView: true, showEdit: false, showDelete: false }}
-            onView={(row) => navigate(`/purchase-rfqs/${row.batch_number}`)}
+            onView={(row) => navigate(`/rfqs/${row.batch_number}`)}
             meta={{
               navigate,
+              onView(row) {
+                console.log("" , row);
+                navigate(`/quotations/${row.batch_number}`)
+              },
               onSent(row) {
                 updateStatus(row.id, "sent");
               },
@@ -135,7 +135,7 @@ function Customer() {
         modalMode={modalMode}
         formikProps={formikProps}
         isLoading={addItem.isPending}
-        productoptions={productoptions}
+        productoptions={productOptions}
       />
 
       <QuotationView

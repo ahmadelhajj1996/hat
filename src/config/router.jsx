@@ -25,6 +25,8 @@ import RFQ from "../pages/RFQ.jsx";
 
 
 import SaleRFQs from "../pages/SaleRFQs";
+import SaleRFQ from "../pages/SaleRFQ";
+
 import Quotation from '../pages/Quotation'
 import PurchaseOrders from "../pages/PurchaseOrders";
 import PurchaseOrder from "../pages/PurchaseOrder";
@@ -70,9 +72,12 @@ function App() {
           />
 
           <Route path="/rfqs" element={<RFQs />} />
-          <Route path="/rfqs/:batch_number" element={<RFQ />} />
+          <Route path="/purchase-rfqs/:batch_number" element={<RFQ />} />
 
           <Route path="/sales-rfqs" element={<SaleRFQs />} />
+
+          <Route path="/sales-rfqs/:batch_number" element={<SaleRFQ />} />
+
 
           <Route path="/quotations/:batch_number" element={<Quotation />} />
 

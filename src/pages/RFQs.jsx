@@ -79,9 +79,9 @@ function RFQs() {
         <Table
           columns={RFQscols}
           data={rfqs ?? []}
-          rowsPerPage={rowsPerPage}
+          rowsPerPage={rowsPerPage}         
           actions={{ showView: true, showEdit: false, showDelete: false }}
-          onView={(row) => navigate(`/rfqs/${row.batch_number}`)}
+          onView={(row) => navigate(`/purchase-rfqs/${row.batch_number}`)}
           meta={{
             navigate,
           }}

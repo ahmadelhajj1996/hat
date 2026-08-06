@@ -13,7 +13,8 @@ import useSaleRFQs from "../hooks/Data/useSaleRFQs";
 import QutationForm from "../components/reusableforms/QutationForm";
 import usePurchaseOrders from "../hooks/Data/usePurchaseOrders";
 import QuotationView from "../components/dataModals/QuotationView";
- 
+import RFQView from "../components/dataModals/RFQView";
+
 function SalesRFQs() {
   const { id } = useParams();
   const { i18n } = useTranslation();
@@ -27,8 +28,17 @@ function SalesRFQs() {
     closeModal: closeViewModal,
   } = useModal();
 
+  const {
+    isOpen: showOpen,
+    modalData: showData,
+    openModal: openShowModal,
+    closeModal: closeShowModal,
+  } = useModal();
+
   const batch_number = useMemo(() => viewData?.batch_number, [viewData]);
-   
+
+  
+  
   const {
     total,
     filterKey,
@@ -42,10 +52,20 @@ function SalesRFQs() {
     addQuetation,
     handleSubmitQuotation,
     handleConvertToSalesOrder,
-    updateStatus,
+    // updateStatus,
     quotation,
     updateQuotationStatus,
-  } = useSaleRFQs({ modalMode, modalData, closeModal, i18n, id, batch_number });
+    current, 
+    currentFetched
+  } = useSaleRFQs({
+    modalMode,
+    modalData,
+    closeModal,
+    i18n,
+    id,
+    batch_number,
+    row_id: showData?.id,
+  });
 
   const { productoptions } = usePurchaseOrders({
     modalMode,
@@ -93,23 +113,28 @@ function SalesRFQs() {
           data={data?.rfqs ?? []}
           rowsPerPage={rowsPerPage}
           actions={{ showView: true, showEdit: false, showDelete: false }}
-          onView={(row) => navigate(`/purchase-rfqs/${row.batch_number}`)}
+          onView={(row) => navigate(`/sales-rfqs/${row.batch_number}`)}
           meta={{
             navigate,
+            onView(row) {
+              openShowModal("add", row);
+            },
             onQueted(row) {
               openModal("add", row);
             },
             onConvert(row) {
-              handleConvertToSalesOrder(row.id);
-              updateStatus(row.id, "closed");
-              refetch();
+              try {
+                console.log("", row?.quotation_id);
+                handleConvertToSalesOrder(row?.quotation_id);
+                refetch();
+              } catch (error) {
+                console.log("", error.resposnse.data);
+              }
             },
             onViewQuotation(row) {
               navigate(`/quotations/${row?.batch_number}`);
-
               // openViewModal("add", row);
             },
-
           }}
         />
       </div>
@@ -123,6 +148,18 @@ function SalesRFQs() {
         productoptions={productoptions}
       />
 
+      <RFQView
+        isOpen={showOpen}
+        onClose={closeShowModal}
+        data={current?.items ?? []}
+        confirm={() => {
+          closeShowModal();
+        }}
+        close={() => {
+          closeShowModal();
+        }}
+      />
+  
       <QuotationView
         isOpen={viewOpen}
         onClose={closeViewModal}

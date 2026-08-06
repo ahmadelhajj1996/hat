@@ -4,25 +4,37 @@ import Breadcrumbs from "../components/sections/Breadcrumbs";
 import Statistics from "../components/Statistics";
 import { useMemo } from "react";
 import Table from "../components/Table";
-import { RFQSuppliercols, RFQcols } from "../utils/columns";
+import { RFQDetailscols, RFQcols } from "../utils/columns";
 import { Tags } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Button from "../components/forms/Button";
+import { useModal } from "../hooks/useModal";
+import QuotationView from "../components/dataModals/QuotationView";
 
 function RFQ() {
   const { batch_number } = useParams();
   const { i18n } = useTranslation();
   const {
+    isOpen: showOpen,
+    modalData: showData,
+    openModal: openShowModal,
+    closeModal: closeShowModal,
+  } = useModal();
+
+  const {
     rfqs,
     isFetched,
+    refetch,
     updateStatus,
     comparison,
-    isComparing,
-    refetchComparison,
+    quotation,
+    quotationFetched,
     selectBestQuotation,
     isSelectingBest,
+    handlePrint
   } = useRFQs({
     batch_number,
+    quotation_rfq_id: showOpen ? showData : null,
   });
 
   const {
@@ -44,13 +56,16 @@ function RFQ() {
     selectBestQuotation({
       url: `quotations/compare/${batch_number}/select-best`,
     });
+    refetch();
   };
 
   const winner = useMemo(() => {
-    return comparison?.winner?.supplier[i18n.language];
+    return comparison?.winner?.supplier?.[i18n.language];
   }, [comparison, i18n]);
 
-  console.log("", winner);
+  console.log("", quotation);
+
+  
 
   return (
     <>
@@ -80,40 +95,31 @@ function RFQ() {
                     description: "expiry date",
                     type: "info",
                   },
-                  {
-                    icon: Tags,
-                    title: winner ?? null,
-                    description: "The Best Quotation.",
-                    type: "info",
-                  },
                 ]}
               />
             </div>
             {areAllSuppliersQuoted && (
               <>
                 <div className="flex justify-between">
-                  <Button
+                  {/* <Button
                     className="  rounded-md gradient-bg px-12"
                     title={isComparing ? "Loading..." : "The Best Quotation"}
                     onClick={refetchComparison}
                     disabled={isComparing}
-                  />
+                  /> */}
 
-                  {comparison?.winner && (
-                    <Button
-                      className="  rounded-md gradient-bg px-12"
-                      title={
-                        isSelectingBest
-                          ? "Creating..."
-                          : "Create Purchase Order"
-                      }
-                      onClick={handleCreatePurchaseOrder}
-                      disabled={isSelectingBest}
-                    />
-                  )}
+                  <Button
+                    className="  rounded-md gradient-bg px-12"
+                    title={
+                      isSelectingBest ? "Creating..." : "Create Order From the Best suppliers Quotation"
+                    }
+                    onClick={handleCreatePurchaseOrder}
+                    disabled={isSelectingBest}
+                  />
                 </div>
               </>
             )}
+
             <div className="py-2 flex flex-col gap-4">
               <span className=" description ps-2 ">RFQ Items</span>
               <Table
@@ -127,21 +133,21 @@ function RFQ() {
                 }}
               />
             </div>
-
+    
             <div className="py-2 flex flex-col gap-4">
               <span className=" description ps-2 ">
                 Suppliers We Sent them the RFQ
               </span>
 
               <Table
-                columns={RFQSuppliercols}
+                columns={RFQDetailscols}
                 data={suppliers ?? []}
                 rowsPerPage={10}
                 actions={{ showView: true, showEdit: false, showDelete: false }}
                 meta={{
                   onSent(row) {
                     updateStatus(row.id, "sent");
-                  },
+                  },  
                   onCancel(row) {
                     updateStatus(row.id, "cancelled");
                   },
@@ -152,12 +158,34 @@ function RFQ() {
                   onClose(row) {
                     updateStatus(row.id, "closed");
                   },
+                  onViewQuotation(row) {
+                    openShowModal("add", row?.id);
+                  },
+                  onDelete(row) {
+                    console.log("" , row.id);
+                  },
+                  onPrint(row) {
+                    handlePrint(row)
+                  }
+
                 }}
               />
             </div>
           </>
         )}
       </div>
+      <QuotationView
+        isOpen={showOpen}
+        onClose={closeShowModal}
+        data={quotation}
+        confirm={() => {
+          closeShowModal();
+        }}
+        close={() => {
+          closeShowModal();
+        }}
+        isFetched={quotationFetched}
+      />
     </>
   );
 }

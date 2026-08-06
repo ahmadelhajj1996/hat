@@ -9,6 +9,7 @@ export default function useSaleRfqs({
   i18n,
   id,
   batch_number,
+  row_id,
 }) {
   const endpoint = useMemo(() => {
     if (!id) `sales-rfqs?customer_id=${id}`;
@@ -191,6 +192,7 @@ export default function useSaleRfqs({
       await refetch();
     },
     onError: (error) => {
+      console.error("Submission error:", error?.response?.data?.message);
       notify(
         error?.response?.data?.message || "something went wrong!",
         "error",
@@ -220,6 +222,7 @@ export default function useSaleRfqs({
       refetch();
     },
     onError: (error) => {
+      console.log("convert clicked, id:", error.response.data);
       notify(
         error?.response?.data?.message || "Something went wrong",
         "error",
@@ -235,6 +238,20 @@ export default function useSaleRfqs({
       url: `/quotations/${quotationId}/convert-to-sales-order`,
     });
   };
+
+  const currentEndpoint = useMemo(() => {
+    return row_id ? `rfqs/${row_id}/get` : null;
+  }, [row_id]);
+
+  const { data: current = {}, isFetched: currentFetched } = useGet(
+    ["rfqs", row_id],
+    currentEndpoint,
+    {
+      enabled: !!currentEndpoint,
+      refetchOnMount: true,
+      select: (response) => response?.data,
+    },
+  );
 
   return {
     data,
@@ -252,6 +269,8 @@ export default function useSaleRfqs({
     quotationFetched,
     updateQuotationStatus,
     isConverting,
-    handleConvertToSalesOrder
+    handleConvertToSalesOrder,
+    current,
+    currentFetched,
   };
 }

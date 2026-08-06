@@ -8,26 +8,53 @@ import { useForm } from "../hooks/useForm";
 import SupplierQutationForm from "../components/reusableforms/SupplierQutationForm";
 
 import { useTranslation } from "react-i18next";
+import RFQView from "../components/dataModals/RFQView";
+import notify from "../utils/toastr";
+import QuotationView from "../components/dataModals/QuotationView";
 
 function Supplier() {
+
   const { id } = useParams();
   const { isOpen, modalMode, modalData, openModal, closeModal } = useModal();
-  const { data, isFetched, refetch } = useRFQs({ id });
   const { i18n } = useTranslation();
 
-  const { handleSubmitQuotation , quotationValues } = useRFQs({
-    modalData,
-    closeModal,
-    i18n,
-    batch_number: modalData?.batch_number,
-    refetch,
-  });
+  const { supplierRows ,  isFetched, updateStatus } = useRFQs({ supplier_id: id, i18n });
+
+  const {
+    isOpen: viewOpen,
+    modalData: viewData,
+    openModal: openViewModal,
+    closeModal: closeViewModal,
+  } = useModal();
+
+  const {
+    isOpen: showOpen,
+    modalData: showData,
+    openModal: openShowModal,
+    closeModal: closeShowModal,
+  } = useModal();
+
+  const { current, handleSubmitQuotation, quotationValues, quotation } =
+    useRFQs({
+      modalData,
+      closeModal,
+      i18n,
+      id: viewData?.id,
+      batch_number:  viewOpen ? viewData?.batch_number : null,
+      row_id: viewData?.id,
+      quotation_rfq_id: showOpen ? showData : null,
+    });
 
   const { formikProps } = useForm({
     onSubmit: handleSubmitQuotation,
-    initialValues : quotationValues ,
+    initialValues: quotationValues,
     enableReinitialize: true,
   });
+   
+  console.log("" , supplierRows[0]);
+  
+
+  
 
   return (
     <>
@@ -36,12 +63,32 @@ function Supplier() {
         {isFetched && (
           <Table
             columns={supplierrfqscols}
-            data={data ?? []}
+            data={supplierRows ?? []}
             rowsPerPage={10}
             meta={{
-              onQueted(row) {
+              onOpen(row) {
+                openViewModal("add", row);
+                updateStatus(row?.id, "open");
+              },
+              onApprove(row) {
+                updateStatus(row?.id, "approved");
+              },
+              onReject(row) {
+                updateStatus(row?.id, "rejected");
+              },
+              onCreate(row) {
                 openModal("add", row);
               },
+              onWaiting() {
+                notify(" please wait  the response", "info");
+              },
+              onView(row) {
+                openViewModal("add", row);
+              },
+              onViewQuotation(row) {
+                openShowModal("add", row?.id);
+              },
+
               // onClose(row) {
               //   updateStatus(row.id, "closed");
               // },
@@ -56,8 +103,31 @@ function Supplier() {
             modalMode={modalMode}
             formikProps={formikProps}
           />
-        )}
+      )}
+
       </div>
+      <RFQView
+        isOpen={viewOpen}
+        onClose={closeViewModal}
+        data={current?.items ?? []}
+        confirm={() => {
+          closeViewModal();
+        }}
+        close={() => {
+          closeViewModal();
+        }}
+      />
+      <QuotationView
+        isOpen={showOpen}
+        onClose={closeShowModal}
+        data={quotation}
+        confirm={() => {
+          closeShowModal();
+        }}
+        close={() => {
+          closeShowModal();
+        }}
+      />
     </>
   );
 }

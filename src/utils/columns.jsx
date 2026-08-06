@@ -1061,6 +1061,18 @@ export function ActionButton({ label, color, onClick }) {
 }
 
 const statusColors = {
+  sent: "text-blue-600 hover:text-blue-700",
+  cancel: "text-red-600 hover:text-red-700",
+  wait: "text-amber-600 hover:text-amber-700",
+  view: "text-slate-600 hover:text-slate-800",
+  delete: "text-red-700 hover:text-red-800",
+  print: "text-gray-600 hover:text-gray-800",
+  open: "text-cyan-600 hover:text-cyan-700",
+  approve: "text-emerald-600 hover:text-emerald-700",
+  reject: "text-red-600 hover:text-red-700",
+  create: "text-indigo-600 hover:text-indigo-700",
+  send: "text-blue-600 hover:text-blue-700",
+  expired: "text-gray-500",
   blue: "text-cyan-600",
   gray: "text-gray-600",
   amber: "text-amber-600",
@@ -1386,64 +1398,211 @@ const orderActions = {
 
 const rfqActions = {
   draft: [
-    { label: "Send", color: statusColors.blue, action: "onSent" },
-    { label: "Cancel", color: statusColors.cancelled, action: "onCancel" },
+    { label: "Send", color: statusColors.sent, action: "onSent" },
+    { label: "Cancel", color: statusColors.cancel, action: "onCancel" },
   ],
   sent: [
-    { label: "Cancel", color: statusColors.cancelled, action: "onCancel" },
+    {
+      label: "Waiting Supplier Response",
+      color: statusColors.wait,
+      action: "onWaiting",
+    },
+    { label: "Cancel", color: statusColors.cancel, action: "onCancel" },
   ],
+  open: [
+    {
+      label: "Waiting Supplier Response",
+      color: statusColors.wait,
+      action: "onWaiting",
+    },
+  ],
+
   quoted: [
-    { label: "Convert", color: statusColors.full, action: "onShow" },
-    { label: "Cancel", color: statusColors.cancelled, action: "onCancel" },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
   ],
-  converted: [{ label: "Close", color: statusColors.gray, action: "onClose" }],
-  expired: [],
-  cancelled: [],
-  closed: [],
+  converted: [
+    {
+      label: "view Quetation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+    // {
+    //   label: "Print",
+    //   color: "text-blue-600",
+    //   action: "onPrint",
+    // },
+  ],
+  expired: [
+    // { label: "Convert", color: statusColors.view, action: "onViewQuotation" },
+  ],
+  cancelled: [
+    {
+      label: "view Quetation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+    { label: "Delete", color: statusColors.delete, action: "onDelete" },
+  ],
+  closed: [
+    {
+      label: "view Quetation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+    { label: "Convert", color: statusColors.print, action: "onViewInvoice" },
+  ],
 };
 
 const supplierrfqActions = {
   sent: [
     {
-      label: "Quete",
-      color: statusColors.approved,
-      action: "onQueted",
+      label: "Open",
+      color: statusColors.open,
+      action: "onOpen",
       visible: true,
     },
-    // reject
   ],
-
+  open: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "Approve",
+      color: statusColors.approve,
+      action: "onApprove",
+      visible: true,
+    },
+    {
+      label: "Reject",
+      color: statusColors.reject,
+      action: "onReject",
+      visible: true,
+    },
+  ],
+  approved: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "Quote",
+      color: statusColors.create,
+      action: "onCreate",
+      visible: true,
+    }, // "Quete" was a typo
+  ],
   quoted: [
     {
-      label: "Edit Quotation",
-      color: statusColors.pending,
-      action: "onEditQuete",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
       visible: true,
     },
-    // reject
+    {
+      label: "Waiting Response",
+      color: statusColors.wait,
+      action: "onWaiting",
+      visible: true,
+    },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+    // {
+    //   label: "Withdraw",
+    //   color: statusColors.cancel,
+    //   action: "onWithdraw",
+    //   visible: true,
+    // },
+  ],
+  rejected: [
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+    { label: "__", action: "", visible: false }, // terminal state, nothing to do
   ],
   converted: [
     {
-      label: "__",
-      color: statusColors.pending,
-      action: "",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
       visible: true,
+    },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+
+    // {
+    //   label: "Send Invoice",
+    //   color: statusColors.send,
+    //   action: "onSendInvoice",
+    //   visible: true,
+    // },
+  ],
+  cancelled: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
     },
   ],
 
-  cancelled: [
+  expired: [
     {
-      label: "__",
-      color: statusColors.pending,
-      action: "",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
       visible: true,
+    },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
+    },
+  ],
+  closed: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "View Quotation",
+      color: statusColors.view,
+      action: "onViewQuotation",
     },
   ],
 };
 
 const salesrfqActions = {
-  draft: [],
   sent: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
     {
       label: "Quote",
       color: statusColors.pending,
@@ -1453,36 +1612,55 @@ const salesrfqActions = {
 
   quoted: [
     {
-      label: "create order",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "place order",
       color: statusColors.sent,
       action: "onConvert",
     },
     {
-      label: "View Quotation",
+      label: " Quotation",
       color: statusColors.blue,
       action: "onViewQuotation",
     },
   ],
   converted: [
     {
-      label: "create order",
-      color: statusColors.sent,
-      action: "onConvert",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
     },
     {
-      label: "View Quotation",
+      label: "Quotation",
       color: statusColors.blue,
       action: "onViewQuotation",
     },
   ],
   expired: [
     {
-      label: "View Quotation",
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
+      label: "Quotation",
       color: statusColors.blue,
       action: "onViewQuotation",
     },
   ],
   cancelled: [
+    {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
     {
       label: "View Quotation",
       color: statusColors.blue,
@@ -1491,19 +1669,29 @@ const salesrfqActions = {
   ],
   closed: [
     {
+      label: "view",
+      color: statusColors.open,
+      action: "onView",
+      visible: true,
+    },
+    {
       label: "View Quotation",
       color: statusColors.blue,
       action: "onViewQuotation",
     },
-    
   ],
 };
 
 const salerfqActions = {
   draft: [
     {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
+    {
       label: "Sent",
-      color: statusColors.pending,
+      color: statusColors.sent,
       action: "onSent",
     },
     {
@@ -1514,31 +1702,58 @@ const salerfqActions = {
   ],
   sent: [
     {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
+    {
       label: "wait the Quotation",
-      color: statusColors.blue,
+      color: statusColors.wait,
       action: "onCancel",
     },
   ],
   quoted: [
     {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
+    {
       label: "View Quotation",
-      color: statusColors.blue,
+      color: statusColors.view,
       action: "onViewQuotation",
     },
     {
       label: "Approve",
-      color: statusColors.full,
+      color: statusColors.approve,
       action: "onApprove",
     },
     {
       label: "Reject",
-      color: statusColors.cancelled,
+      color: statusColors.reject,
       action: "onReject",
     },
   ],
-  approved: [],
-  rejected: [],
+  approved: [
+    {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
+  ],
+  rejected: [
+    {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
+  ],
   converted: [
+    {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
     {
       label: "View Quotation",
       color: statusColors.blue,
@@ -1546,6 +1761,11 @@ const salerfqActions = {
     },
   ],
   expired: [
+    {
+      label: "View RFQ",
+      color: statusColors.view,
+      action: "onView",
+    },
     {
       label: "View Quotation",
       color: statusColors.blue,
@@ -2340,84 +2560,6 @@ export const departmentcols = [
   },
 ];
 
-export const RFQSuppliercols = [
-  {
-    key: "supplier",
-    header: "supplier",
-    expansion: "80px",
-    render: ({ row, lang }) => row?.supplier?.[lang] ?? "__",
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-  {
-    key: "status",
-    header: "status",
-    expansion: "80px",
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-
-  {
-    key: "approved_at",
-    header: "approved date",
-    expansion: "80px",
-    render: ({ value }) => value ?? " __ ",
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-  {
-    key: "remarks",
-    header: "remarks",
-    expansion: "120px",
-    render: ({ row }) => row?.remarks ?? "__",
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-  {
-    key: "procedures",
-    header: "procedures",
-    isActions: false,
-    expansion: "150px",
-    render: ({ row, meta }) => {
-      const actions = rfqActions[row.status] ?? [];
-      return (
-        <div className="flex justify-around">
-          {actions.map(({ label, color, action }) => (
-            <ActionButton
-              key={label}
-              label={label}
-              color={color}
-              onClick={() => meta?.[action]?.(row)}
-            />
-          ))}
-        </div>
-      );
-    },
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-  {
-    key: "actions",
-    header: "Actions",
-    isActions: true,
-    expansion: "70px",
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-];
-
 export const quotationcols = [
   {
     key: "quotation_number",
@@ -2624,6 +2766,59 @@ export const customerquotationcols = [
   },
 ];
 
+export const rfqitemcols = [
+  {
+    key: "product",
+    header: "Product",
+    expansion: "150px",
+    render: ({ row, lang }) => (
+      <span className="text-xs md:text-sm tracking-wider">
+        {row.product?.[lang] ?? "__"}
+      </span>
+    ),
+    className: "px-1",
+    width: 8,
+    maxWidth: 14,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "quantity",
+    header: "Qty",
+    expansion: "80px",
+    render: ({ value }) => (
+      <span className="text-xs md:text-sm">{Number(value)}</span>
+    ),
+    width: 4,
+    maxWidth: 6,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "estimated_price",
+    header: "estimated Price",
+    expansion: "80px",
+    render: ({ value }) => (
+      <span className="text-xs md:text-sm">{Number(value)}</span>
+    ),  
+    width: 5,
+    maxWidth: 8,
+    align: "left",
+    export: true,
+  },
+
+  {
+    key: "remarks",
+    header: "remarks",
+    expansion: "200px",
+    render: ({ value }) => <span className="text-xs md:text-sm">{value}</span>,
+    width: 5,
+    maxWidth: 8,
+    align: "left",
+    export: true,
+  },
+];
+
 export const salesRFQcols = [
   {
     key: "reference_number",
@@ -2732,7 +2927,6 @@ export const allsalesRFQcols = [
     align: "left",
     export: true,
   },
-
   {
     key: "requested_date",
     header: "request update",
@@ -2792,16 +2986,6 @@ export const allsalesRFQcols = [
         </div>
       );
     },
-    width: 6,
-    maxWidth: 10,
-    align: "left",
-    export: true,
-  },
-  {
-    key: "actions",
-    header: "Actions",
-    isActions: true,
-    expansion: "50px",
     width: 6,
     maxWidth: 10,
     align: "left",
@@ -2920,12 +3104,14 @@ export const RFQcols = [
   },
 ];
 
+// supplierrfqActions
+
 export const supplierrfqscols = [
   {
-    key: "reference_number",
-    header: "reference_number",
-    expansion: "160px",
-    className: "px-1",
+    key: "warehouse",
+    header: "warehouse",
+    expansion: "80px",
+    render: ({ row, lang }) => row?.warehouse?.[lang] ?? "__",
     width: 6,
     maxWidth: 10,
     align: "left",
@@ -2940,9 +3126,10 @@ export const supplierrfqscols = [
     align: "left",
     export: true,
   },
+
   {
-    key: "updated_at",
-    header: "Last Update",
+    key: "expiry_date",
+    header: "Expiry  Date",
     expansion: "130px",
     width: 6,
     maxWidth: 10,
@@ -2950,8 +3137,8 @@ export const supplierrfqscols = [
     export: true,
   },
   {
-    key: "expiry_date",
-    header: "Expiry  Date",
+    key: "updated_at",
+    header: "Last Update",
     expansion: "130px",
     width: 6,
     maxWidth: 10,
@@ -2988,6 +3175,86 @@ export const supplierrfqscols = [
         </div>
       );
     },
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+];
+
+// rfqActions
+
+export const RFQDetailscols = [
+  {
+    key: "supplier",
+    header: "supplier",
+    expansion: "80px",
+    render: ({ row, lang }) => row?.supplier?.[lang] ?? "__",
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "status",
+    header: "status",
+    expansion: "80px",
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+
+  {
+    key: "approved_at",
+    header: "approved date",
+    expansion: "80px",
+    render: ({ value }) => value ?? " __ ",
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "remarks",
+    header: "remarks",
+    expansion: "120px",
+    render: ({ row }) => row?.remarks ?? "__",
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "procedures",
+    header: "procedures",
+    isActions: false,
+    expansion: "150px",
+    render: ({ row, meta }) => {
+      const actions = rfqActions[row.status] ?? [];
+      return (
+        <div className="flex justify-around">
+          {actions.map(({ label, color, action }) => (
+            <ActionButton
+              key={label}
+              label={label}
+              color={color}
+              onClick={() => meta?.[action]?.(row)}
+            />
+          ))}
+        </div>
+      );
+    },
+    width: 6,
+    maxWidth: 10,
+    align: "left",
+    export: true,
+  },
+  {
+    key: "actions",
+    header: "Actions",
+    isActions: true,
+    expansion: "70px",
     width: 6,
     maxWidth: 10,
     align: "left",
