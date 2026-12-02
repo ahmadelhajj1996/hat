@@ -31,7 +31,7 @@ function RFQ() {
     quotationFetched,
     selectBestQuotation,
     isSelectingBest,
-    handlePrint
+    handlePrint,
   } = useRFQs({
     batch_number,
     quotation_rfq_id: showOpen ? showData : null,
@@ -65,8 +65,6 @@ function RFQ() {
 
   console.log("", quotation);
 
-  
-
   return (
     <>
       <Breadcrumbs title={"RFQ Items"} />
@@ -98,27 +96,6 @@ function RFQ() {
                 ]}
               />
             </div>
-            {areAllSuppliersQuoted && (
-              <>
-                <div className="flex justify-between">
-                  {/* <Button
-                    className="  rounded-md gradient-bg px-12"
-                    title={isComparing ? "Loading..." : "The Best Quotation"}
-                    onClick={refetchComparison}
-                    disabled={isComparing}
-                  /> */}
-
-                  <Button
-                    className="  rounded-md gradient-bg px-12"
-                    title={
-                      isSelectingBest ? "Creating..." : "Create Order From the Best suppliers Quotation"
-                    }
-                    onClick={handleCreatePurchaseOrder}
-                    disabled={isSelectingBest}
-                  />
-                </div>
-              </>
-            )}
 
             <div className="py-2 flex flex-col gap-4">
               <span className=" description ps-2 ">RFQ Items</span>
@@ -133,7 +110,31 @@ function RFQ() {
                 }}
               />
             </div>
-    
+            
+            {areAllSuppliersQuoted && (
+              <>
+                <div className="flex justify-between">
+                  {/* <Button
+                    className="  rounded-md gradient-bg px-12"
+                    title={isComparing ? "Loading..." : "The Best Quotation"}
+                    onClick={refetchComparison}
+                    disabled={isComparing}
+                  /> */}
+
+                  <Button
+                    className="  rounded-md gradient-bg px-12"
+                    title={
+                      isSelectingBest
+                        ? "Creating..."
+                        : "Create Order From the Best suppliers Quotation"
+                    }
+                    onClick={handleCreatePurchaseOrder}
+                    disabled={isSelectingBest}
+                  />
+                </div>
+              </>
+            )}
+
             <div className="py-2 flex flex-col gap-4">
               <span className=" description ps-2 ">
                 Suppliers We Sent them the RFQ
@@ -147,7 +148,7 @@ function RFQ() {
                 meta={{
                   onSent(row) {
                     updateStatus(row.id, "sent");
-                  },  
+                  },
                   onCancel(row) {
                     updateStatus(row.id, "cancelled");
                   },
@@ -162,12 +163,11 @@ function RFQ() {
                     openShowModal("add", row?.id);
                   },
                   onDelete(row) {
-                    console.log("" , row.id);
+                    console.log("", row.id);
                   },
                   onPrint(row) {
-                    handlePrint(row)
-                  }
-
+                    handlePrint(row);
+                  },
                 }}
               />
             </div>

@@ -101,7 +101,6 @@ export default function useSaleRfqs({
   const updateStatusMutation = usePatch({
     invalidateQueries: ["rfqs"],
     onSuccess: async () => {
-      notify("done", "success", i18n.language);
       await refetch();
     },
     onError: () => {

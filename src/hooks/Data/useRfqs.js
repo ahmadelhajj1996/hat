@@ -99,7 +99,7 @@ export default function useRFQs({
         data: payload,
       });
 
-      navigate(`${response?.data[0]?.batch_number}`);
+      navigate(`$/purchase-rfqs/${response?.data[0]?.batch_number}`);
 
       closeModal();
       resetForm();

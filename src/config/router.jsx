@@ -86,7 +86,9 @@ function App() {
             path="/purchase-orders/:id/items"
             element={<PurchaseOrder />}
           />
+
           <Route path="/purchase-orders/:id/invoices" element={<Invoice />} />
+          
 
           <Route path="/purchase-orders/:id/receipts" element={<Receipts />} />
           <Route

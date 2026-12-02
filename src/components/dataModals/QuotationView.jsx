@@ -10,7 +10,7 @@ export default function QuotationView({
   isFetched,
 }) {
   return (
-    isFetched && (
+    // isFetched && (
       <Modal
         isOpen={isOpen}
         title="Quotation Details"
@@ -51,7 +51,7 @@ export default function QuotationView({
         </div>
       </Modal>
     )
-  );
+  // );
 }
 
 QuotationView.propTypes = {
@@ -67,7 +67,3 @@ QuotationView.propTypes = {
   }),
 };
 
-QuotationView.defaultProps = {
-  data: null,
-  isFetched: true,
-};

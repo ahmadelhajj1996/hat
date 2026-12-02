@@ -11,6 +11,7 @@ import { store, persistor } from "./store/store";
 import AppRoutes from "./config/router";
 
 import "react-toastify/dist/ReactToastify.css";
+import AuthExpiryHandler from "./components/dataModals/AuthExpiryHandler";
 
 // import { NotificationProvider } from "./context/NotificationContext";
 
@@ -31,6 +32,8 @@ function App() {
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
             {/* <NotificationProvider> */}
+            <AuthExpiryHandler />
+            
               <AppRoutes />
             {/* </NotificationProvider> */}
           </PersistGate>

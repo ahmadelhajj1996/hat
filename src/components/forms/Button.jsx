@@ -11,7 +11,7 @@ function Button({
   return (
     <button
       type={type}
-      className={` button h-10 py-2.5  text-xs flex items-center justify-center gap-x-2 ${className}  `}
+      className={` button h-10 py-2.5  text-xs flex items-center justify-center gap-x-2 bg-[#C6AD4E] ${className}  `}
       onClick={onClick}
       disabled={disabled}
     >

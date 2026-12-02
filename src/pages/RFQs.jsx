@@ -24,7 +24,7 @@ function RFQs() {
   const { isOpen, modalMode, modalData, openModal, closeModal } = useModal();
   const location = useLocation();
 
-  const { rfqs, total, initialValues, handleSubmit, addItem } = useRFQs({
+const { rfqs, total, initialValues, handleSubmit, addItem } = useRFQs({
     modalMode,
     modalData,
     closeModal,

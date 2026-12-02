@@ -17,6 +17,7 @@ import notify from "../utils/toastr";
 import useProducts from "../hooks/Data/useProducts";
 import { salerfqSchema } from "../utils/validator";
 import useProductInventory from "../hooks/Data/useProductInventory";
+import RFQView from "../components/dataModals/RFQView";
 
 function Customer() {
   const { id } = useParams();
@@ -33,6 +34,13 @@ function Customer() {
     closeModal: closeViewModal,
   } = useModal();
 
+  const {
+    isOpen: showOpen,
+    modalData: showData,
+    openModal: openShowModal,
+    closeModal: closeShowModal,
+  } = useModal();
+
   const batch_number = useMemo(() => viewData?.batch_number, [viewData]);
 
   const {
@@ -44,6 +52,7 @@ function Customer() {
     updateStatus,
     quotation,
     updateQuotationStatus,
+    current,
   } = useSaleRFQs({
     modalMode,
     modalData,
@@ -51,12 +60,10 @@ function Customer() {
     i18n,
     id,
     batch_number,
+    row_id: showData?.id,
   });
 
-  
-  const { productOptions } = useProductInventory({id , i18n })
-  
-   
+  const { productOptions } = useProductInventory({ id, i18n });
 
   const { formikProps } = useForm({
     onSubmit: handleSubmit,
@@ -99,31 +106,22 @@ function Customer() {
             onView={(row) => navigate(`/rfqs/${row.batch_number}`)}
             meta={{
               navigate,
-              onView(row) {
-                console.log("" , row);
-                navigate(`/quotations/${row.batch_number}`)
-              },
               onSent(row) {
                 updateStatus(row.id, "sent");
               },
               onCancel(row) {
-                updateStatus(row.id, "cancelled");
+                updateStatus(row.id, "sent");
               },
-              onWait() {
-                notify("wait the Quotation Please", "info");
+              onViewRFQ(row) {
+                openShowModal("add", row);
               },
               onViewQuotation(row) {
-                openViewModal("add", row);
+                openViewModal( "add" , row )
+
               },
-              onApprove(row) {
-                updateStatus(row.id, "converted");
+              onAccept(row){
+                  updateStatus(row.id, "converted");
               },
-              onReject(row) {
-                updateStatus(row.id, "reject");
-              },
-              // onConverted(row) {
-              //   updateStatus(row.id, "converted");
-              // },
             }}
           />
         </div>
@@ -136,6 +134,18 @@ function Customer() {
         formikProps={formikProps}
         isLoading={addItem.isPending}
         productoptions={productOptions}
+      />
+
+      <RFQView
+        isOpen={showOpen}
+        onClose={closeShowModal}
+        data={current?.items ?? []}
+        confirm={() => {
+          closeShowModal();
+        }}
+        close={() => {
+          closeShowModal();
+        }}
       />
 
       <QuotationView

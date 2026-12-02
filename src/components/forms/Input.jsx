@@ -23,7 +23,7 @@ export default function Input({
         htmlFor={name}
         className={clsx(
           "flex items-center gap-1 text-sm font-medium transition-colors",
-          "text-gray-900 group-focus-within:text-blue-600",
+          "text-[#C6AD4E] group-focus-within:text-blue-600",
         )}
       >
         <span>{label}</span>
@@ -32,7 +32,7 @@ export default function Input({
           <span
             className={clsx(
               "text-xl leading-none transition-colors",
-              "text-red-500",
+              "text- [#C6AD4E] ",
             )}
           >
             *

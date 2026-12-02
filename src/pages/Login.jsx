@@ -1,5 +1,4 @@
 import { Form, Formik } from "formik";
-import background from "../assets/background.png";
 import Logo from "../assets/Logo.png";
 
 import Button from "../components/forms/Button";
@@ -23,17 +22,17 @@ function Login() {
   return (
     <>
       <div
-        className="min-h-screen flex items-center justify-center "
+        className="min-h-screen flex items-center justify-center  "
         style={{
-          backgroundImage: `url(${background})`,
+          // backgroundImage: `url(${background})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="w-full bg-white p-4  sm:p-10 py-8 mx-4    rounded-xl shadow-lg max-w-md">
+        <div className="w-full bg-[#161717] p-4  sm:p-10 py-8 mx-4    rounded-xl shadow-lg max-w-md">
           <div className="flex flex-col flex-1">
             <div className="flex flex-col  justify-center gap-y-6 flex-1 w-full max-w-md mx-auto">
-              <img src={Logo} alt="" className=" w-[70%] mx-auto" />
+              <img src={Logo} alt="" className=" w-[70%] mx-auto h-[80px] md:h-[100px]" />
               <Formik {...formikProps} enableReinitialize={true}>
                 <Form className="grid gap-y-6">
                   <FormikInput
@@ -61,7 +60,7 @@ function Login() {
                     onClickPostfix={() => setShowPassword(!showPassword)}
                   />
                   <Button
-                    className="  mt-4 text-[16px]   font-bold      rounded-md text-white  gradient-bg tracking-widest   cursor-pointer focus:outline-0   "
+                    className="  mt-4 text-[16px]   font-bold       text-[#161717] bg-[#C6AD4E]   tracking-widest   cursor-pointer focus:outline-0   "
                     title={"Login"}
                   />
                 </Form>

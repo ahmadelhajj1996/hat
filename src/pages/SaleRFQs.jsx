@@ -37,8 +37,6 @@ function SalesRFQs() {
 
   const batch_number = useMemo(() => viewData?.batch_number, [viewData]);
 
-  
-  
   const {
     total,
     filterKey,
@@ -52,11 +50,11 @@ function SalesRFQs() {
     addQuetation,
     handleSubmitQuotation,
     handleConvertToSalesOrder,
-    // updateStatus,
+    updateStatus,
     quotation,
     updateQuotationStatus,
-    current, 
-    currentFetched
+    current,
+    // currentFetched
   } = useSaleRFQs({
     modalMode,
     modalData,
@@ -78,6 +76,11 @@ function SalesRFQs() {
     onSubmit: handleSubmitQuotation,
     initialValues: quotationValues,
   });
+
+  const rfqs = useMemo(
+    () => data?.rfqs?.filter((item) => item.status != "draft"),
+    [data],
+  );
 
   return (
     <>
@@ -110,43 +113,46 @@ function SalesRFQs() {
         />
         <Table
           columns={allsalesRFQcols}
-          data={data?.rfqs ?? []}
+          data={rfqs ?? []}
           rowsPerPage={rowsPerPage}
           actions={{ showView: true, showEdit: false, showDelete: false }}
           onView={(row) => navigate(`/sales-rfqs/${row.batch_number}`)}
           meta={{
             navigate,
-            onView(row) {
+            onOpen(row) {
+              openShowModal("add", row);
+              updateStatus(row?.id, "open");
+            },
+            onViewRFQ(row) {
               openShowModal("add", row);
             },
-            onQueted(row) {
+            onApprove(row) {
+              updateStatus(row?.id, "approved");
+            },
+            onReject(row) {
+              updateStatus(row?.id, "rejected");
+            },
+
+            onAddQuete(row) {
               openModal("add", row);
             },
             onConvert(row) {
               try {
                 console.log("", row?.quotation_id);
                 handleConvertToSalesOrder(row?.quotation_id);
+                updateStatus(row?.id, "closed");
                 refetch();
               } catch (error) {
                 console.log("", error.resposnse.data);
               }
             },
+
             onViewQuotation(row) {
               navigate(`/quotations/${row?.batch_number}`);
-              // openViewModal("add", row);
             },
           }}
         />
       </div>
-
-      <QutationForm
-        isOpen={isOpen}
-        onClose={closeModal}
-        modalMode={modalMode}
-        formikProps={formikProps}
-        isLoading={addQuetation.isPending}
-        productoptions={productoptions}
-      />
 
       <RFQView
         isOpen={showOpen}
@@ -159,7 +165,16 @@ function SalesRFQs() {
           closeShowModal();
         }}
       />
-  
+
+      <QutationForm
+        isOpen={isOpen}
+        onClose={closeModal}
+        modalMode={modalMode}
+        formikProps={formikProps}
+        isLoading={addQuetation.isPending}
+        productoptions={productoptions}
+      />
+
       <QuotationView
         isOpen={viewOpen}
         onClose={closeViewModal}
